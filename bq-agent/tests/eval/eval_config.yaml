@@ -1,0 +1,19 @@
+metrics_to_run:
+  - final_response_quality
+  - hallucination
+
+thresholds:
+  final_response_quality: 0.8
+  hallucination: 0.8
+
+custom_metrics:
+  - name: final_response_quality
+    metric_spec_parameters:
+      rubric_group_key: case_criteria
+  - name: custom_response_quality
+    custom_function_file: response_quality.py
+  - name: agent_turn_count
+    custom_function: |
+      def evaluate(instance):
+          turns = (instance.get("agent_data") or {}).get("turns", [])
+          return {'score': len(turns)}

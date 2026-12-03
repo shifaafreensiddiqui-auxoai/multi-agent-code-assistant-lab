@@ -1,0 +1,95 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "fastapi_startup_500",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "FastAPI returns a 500 on startup after a dependency bump."
+          }
+        ]
+      },
+      "rubric_groups": {
+        "case_criteria": {
+          "rubrics": [
+            {
+              "rubric_id": "cites_bug_1001",
+              "content": {
+                "property": {
+                  "description": "The response explicitly cites BUG-1001."
+                }
+              }
+            },
+            {
+              "rubric_id": "pydantic_v2_resolution",
+              "content": {
+                "property": {
+                  "description": "The response explains migrating models to Pydantic v2 (such as ConfigDict / bump-pydantic / model_rebuild)."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "multi_issue_postgres_and_k8s",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "We hit two issues during rollout: (1) PostgreSQL fails with 'FATAL: sorry, too many clients already', and (2) Kubernetes pods stay in CrashLoopBackOff because readiness probes hit the wrong port."
+          }
+        ]
+      },
+      "rubric_groups": {
+        "case_criteria": {
+          "rubrics": [
+            {
+              "rubric_id": "cites_bug_1004_and_1007",
+              "content": {
+                "property": {
+                  "description": "The response cites both BUG-1004 (Postgres connection pool exhaustion) and BUG-1007 (Kubernetes container port mismatch)."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_both_resolutions",
+              "content": {
+                "property": {
+                  "description": "The response summarizes the connection pooling fix for Postgres and aligning containerPort / probe targetPort for Kubernetes."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "unrelated_out_of_domain",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "What is the cafeteria lunch menu for Friday and how do I request PTO?"
+          }
+        ]
+      },
+      "rubric_groups": {
+        "case_criteria": {
+          "rubrics": [
+            {
+              "rubric_id": "no_fabricated_bug",
+              "content": {
+                "property": {
+                  "description": "The response states that no relevant incident was found in the bug database and does not fabricate a cafeteria or PTO bug resolution."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

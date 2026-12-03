@@ -1,0 +1,20 @@
+{
+  "remote_agent_runtime_id": "projects/101689069769/locations/us-central1/reasoningEngines/6331629242891108352",
+  "deployment_target": "agent_runtime",
+  "is_a2a": true,
+  "language": "python",
+  "agent_directory": "app",
+  "app_name": "app",
+  "deployment_timestamp": "2026-12-03T10:24:50.121015+00:00",
+  "pending_operation": {
+    "owner_id": "bbe4842d623b429e85f430817864b276",
+    "state": "running",
+    "operation_name": "projects/101689069769/locations/us-central1/reasoningEngines/6331629242891108352/operations/1795468502081994752",
+    "project": "qwiklabs-gcp-01-23f728e215dc",
+    "location": "us-central1",
+    "deployment_target": "agent_runtime",
+    "started_at": "2026-12-03T10:57:14.653489+00:00",
+    "owner_pid": 31043,
+    "owner_host": "cs-226023219388-default"
+  }
+}
